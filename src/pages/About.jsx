@@ -14,7 +14,7 @@ const whoIWantToBecome = `I want to become someone who looks beyond the surface 
 
 I am naturally curious, persistent, and drawn to challenges that require deeper thinking. I enjoy breaking complex problems into smaller pieces, questioning assumptions, and learning through building. More than simply working with data, I want to understand how information flows, how systems are designed, and how ideas can be transformed into reliable solutions.
 
-Ultimately, I aspire to become an engineer who combines analytical thinking with creativity, and technical depth with sound judgement, and curiosity with the descpline for continuous learning.`;
+Ultimately, I aspire to become an engineer who combines analytical thinking with creativity, and technical depth with sound judgement, and curiosity with the descipline for continuous learning.`;
 
 const About = ({ isFirstVisit }) => {
   const [isOpen, setIsOpen] = useState(false);
