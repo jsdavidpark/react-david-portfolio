@@ -1,16 +1,13 @@
-import Header from "./components/Header.jsx";
+import { BrowserRouter } from "react-router-dom";
 import AnimRoutes from "./components/AnimRoutes.jsx";
-import { BrowserRouter as Router } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import Header from "./components/Header.jsx";
 
 const App = () => {
   return (
-    <>
-      <Router>
-        <Header />
-        <AnimRoutes />
-      </Router>
-    </>
+    <BrowserRouter>
+      <Header />
+      <AnimRoutes />
+    </BrowserRouter>
   );
 };
 

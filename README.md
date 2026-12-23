@@ -1,12 +1,55 @@
-# React + Vite
+# David Park's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal website: who I am, what I've built and how to reach me.
 
-Currently, two official plugins are available:
+It has four pages: Home, About, Projects and Contact. Everything that moves is
+made for this site, including the page curtain, the lettering that stretches
+near the mouse, and the road on the About page that a car drives along as you
+scroll.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Built with
 
-## Expanding the ESLint configuration
+- React and Vite
+- Tailwind CSS
+- Framer Motion for the animations
+- React Router for the pages
+- EmailJS for the contact form
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it
+
+You need Node.js 20.19 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the address it prints, usually http://localhost:5173.
+
+| Command           | What it does                             |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Runs the site while you work on it       |
+| `npm run lint`    | Checks the code for mistakes             |
+| `npm run build`   | Makes the finished site in `dist`        |
+| `npm run preview` | Shows the finished site on your computer |
+
+## Where things are
+
+| To change                      | Edit                  |
+| ------------------------------ | --------------------- |
+| Projects                       | `src/projects.js`     |
+| The road and the list of tools | `src/journey.js`      |
+| The Read more text             | `src/pages/About.jsx` |
+| Colours and font               | `src/index.css`       |
+| The moving pictures            | `src/art.js`          |
+
+Pages are in `src/pages`. The parts they share are in `src/components`.
+
+## Choices I made
+
+- **Content lives apart from layout.** Adding a project means adding one entry
+  to a list, not writing a new section.
+- **Hovering never moves the page.** The stretching headings measure their
+  letters first, then share out a fixed width.
+- **Motion is optional.** Visitors who turn animations off on their device get
+  a still version of the site.
