@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
+import { isBluePage } from "../bluePages.js";
 
 // The word shown on the curtain for each page
 const pageNames = {
@@ -101,12 +102,19 @@ const Transition = (Page) => {
 
     // Some people turn animations off on their computer. Respect that.
     if (prefersLessMotion) {
-      return <Page {...props} />;
+      return (
+        <MotionConfig reducedMotion="always">
+          <Page {...props} isFirstVisit={!showCurtain} />
+        </MotionConfig>
+      );
     }
+
+    // The first sheet is white on blue pages, so it always stands out
+    const firstColor = isBluePage(pathname) ? "white" : "var(--color-brand)";
 
     return (
       <>
-        <Page {...props} />
+        <Page {...props} isFirstVisit={!showCurtain} />
 
         <div
           aria-hidden="true"
@@ -117,9 +125,9 @@ const Transition = (Page) => {
             preserveAspectRatio="none"
             className="absolute inset-0 h-full w-full"
           >
-            {/* The blue sheet drops first and lifts last */}
+            {/* The bright sheet drops first and lifts last */}
             <Sheet
-              color="var(--color-brand)"
+              color={firstColor}
               dropDelay={0}
               liftDelay={nameTime + gap}
               startsClosed={showCurtain}

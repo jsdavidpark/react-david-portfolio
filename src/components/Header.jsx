@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { isBluePage } from "../bluePages.js";
 import RollingText from "./RollingText.jsx";
 import Logo from "../assets/logo.png";
 
@@ -11,6 +12,7 @@ const pages = [
 ];
 
 const Header = () => {
+  const { pathname } = useLocation();
   const [isHidden, setIsHidden] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
@@ -38,7 +40,8 @@ const Header = () => {
   }, []);
 
   const slide = isHidden ? "-translate-y-full" : "translate-y-0";
-  const background = hasScrolled ? "bg-white" : "bg-transparent";
+  const pageColor = isBluePage(pathname) ? "bg-brand" : "bg-white";
+  const background = hasScrolled ? pageColor : "bg-transparent";
 
   return (
     <header

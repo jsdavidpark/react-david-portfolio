@@ -1,125 +1,108 @@
-import { useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import Button from "../components/Button.jsx";
+import RoleSwitcher from "../components/RoleSwitcher.jsx";
+import StretchText from "../components/StretchText.jsx";
+import TextLink from "../components/TextLink.jsx";
 import Transition from "../components/Transition.jsx";
-import { useTypewriter, Cursor } from "react-simple-typewriter";
 
-const Home = () => {
-  const [text] = useTypewriter({
-    words: ["DEVELOPER.", "ENGINEER.", "STUDENT.", "INTERN.", "INNOVATOR."],
-    loop: true,
-    delaySpeed: 1500,
-    typeSpeed: 200,
-  });
+const roles = ["developer", "data engineer", "student", "problem solver"];
+const smooth = [0.22, 1, 0.36, 1];
 
-  {
-    /* Page Scroll Indicator */
-  }
-  const controls = useAnimation();
-
-  useEffect(() => {
-    let idleTimer;
-
-    const startNudge = () => {
-      controls.start({
-        y: [0, 20, 0],
-        transition: { duration: 1.5, repeat: Infinity, repeatType: "loop" },
-      });
-    };
-
-    const stopNudge = () => {
-      controls.stop();
-      controls.set({ y: 0 });
-    };
-
-    const handleScroll = () => {
-      stopNudge();
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(startNudge, 5000);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    startNudge();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      clearTimeout(idleTimer);
-    };
-  }, [controls]);
-
+// Fades something in while it moves up a little
+const RiseIn = ({ delay, className, children }) => {
   return (
-    <motion.div animate={controls}>
-      <div className="snap-y snap-mandatory hide-scrollbar pt-10">
-        <div className="h-screen relative">
-          <section className="sticky top-0 snap-start flex flex-col items-center justify-center h-screen text-center">
-            <motion.h1
-              className="text-gray-800 font-black inline-block leading-none text-[25vw] text-left"
-              initial={{ x: -300 }}
-              whileInView={{ x: 0 }}
-              whileHover={{ color: "#98c1d9" }}
-              transition={{ x: { duration: 0.8, delay: 0.2 } }}
-              viewport={{ once: false, amount: 0.5 }}
-            >
-              HELLO
-            </motion.h1>
-            <motion.h1
-              className="text-gray-800 font-black inline-block leading-none text-[25vw] text-left"
-              initial={{ x: 300 }}
-              whileInView={{ x: 0 }}
-              whileHover={{ color: "#98c1d9" }}
-              transition={{ duration: 0.8, delay: 0.9 }}
-              viewport={{ once: false, amount: 0.5 }}
-            >
-              THERE!
-            </motion.h1>
-          </section>
-        </div>
-
-        <div className="h-screen relative">
-          <section className="sticky top-0 snap-start flex flex-col items-center justify-center h-screen text-center">
-            <motion.h1
-              className="text-gray-800 font-black leading-none text-[15vw]"
-              initial={{ x: 300 }}
-              whileInView={{ x: 0 }}
-              transition={{ duration: 1.0, delay: 0.2 }}
-              viewport={{ once: false, amount: 0.5 }}
-            >
-              MY{" "}
-              <motion.span whileHover={{ color: "#98c1d9" }}>NAME</motion.span>{" "}
-              IS
-            </motion.h1>
-            <motion.h1
-              className="text-gray-800 font-black leading-none text-[15vw]"
-              initial={{ x: 300 }}
-              whileInView={{ x: 0 }}
-              transition={{ duration: 1.0, delay: 1.0 }}
-              viewport={{ once: false, amount: 0.5 }}
-            >
-              <motion.div whileHover={{ color: "#98c1d9" }}>
-                DAVID PARK.
-              </motion.div>
-            </motion.h1>
-          </section>
-        </div>
-
-        <div className="h-screen relative">
-          <section className="sticky top-0 snap-start flex flex-col items-center justify-center h-screen text-center">
-            <motion.h1
-              className="text-gray-800 font-black leading-none text-[15vw]"
-              initial={{ x: -300 }}
-              whileInView={{ x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: false, amount: 0.5 }}
-            >
-              I AM A
-            </motion.h1>
-            <div className="text-[#98c1d9] font-black leading-none text-[15vw]">
-              {text}
-              <Cursor />
-            </div>
-          </section>
-        </div>
-      </div>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay, ease: smooth }}
+    >
+      {children}
     </motion.div>
   );
 };
+
+// Fills the screen on the first visit, then leaves to make room for the name
+const Hello = () => {
+  return (
+    <p
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex items-center pl-[clamp(20px,4.4vw,72px)] text-[25vw] leading-[0.9] font-extrabold tracking-[-0.05em] [font-stretch:108%] sm:text-[15.2vw]"
+    >
+      <span>
+        {["Hello", "there!"].map((word, wordIndex) => (
+          <span key={word}>
+            <span className="inline-block whitespace-nowrap">
+              {word.split("").map((letter, index) => (
+                <span
+                  key={index}
+                  className="inline-block overflow-y-clip pb-[0.12em]"
+                >
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: "115%" }}
+                    animate={{ y: ["115%", "0%", "0%", "-115%"] }}
+                    transition={{
+                      duration: 1.6,
+                      delay: (wordIndex * 5 + index) * 0.025,
+                      times: [0, 0.45, 0.7, 1],
+                      ease: ["circOut", "linear", "easeIn"],
+                    }}
+                  >
+                    {letter}
+                  </motion.span>
+                </span>
+              ))}
+            </span>{" "}
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+};
+
+const Home = ({ isFirstVisit }) => {
+  const prefersLessMotion = useReducedMotion();
+  const saysHello = isFirstVisit && !prefersLessMotion;
+
+  // Wait for "Hello there!" on the first visit, or for the curtain after that
+  const start = saysHello ? 1.5 : 1.1;
+
+  return (
+    <main className="bg-brand">
+      <section className="relative flex min-h-svh flex-col justify-between gap-8 overflow-hidden px-[clamp(20px,4.4vw,72px)] pt-24 pb-[clamp(28px,5vh,56px)]">
+        {saysHello && <Hello />}
+
+        <div className="my-auto font-bold tracking-tight [font-stretch:118%]">
+          <RiseIn delay={start}>
+            <p className="text-[clamp(22px,2.7vw,42px)] leading-tight">
+              Hello there, my name is
+            </p>
+          </RiseIn>
+
+          <StretchText
+            text="David Park"
+            delay={start + 0.1}
+            className="mt-[0.1em] mb-[0.16em] -ml-[0.04em] text-[27vw] leading-[0.92] tracking-[-0.045em] sm:text-[clamp(84px,13.4vw,250px)]"
+          />
+
+          <RiseIn delay={start + 0.5}>
+            <p className="flex items-center gap-[0.45em] text-[clamp(24px,4.3vw,72px)] leading-none whitespace-nowrap">
+              I’m a <RoleSwitcher roles={roles} />
+            </p>
+          </RiseIn>
+        </div>
+
+        <RiseIn
+          delay={start + 0.7}
+          className="flex flex-wrap items-center gap-x-8 gap-y-4"
+        >
+          <Button to="/projects">See projects</Button>
+          <TextLink to="/about">More about me</TextLink>
+        </RiseIn>
+      </section>
+    </main>
+  );
+};
+
 export default Transition(Home);
