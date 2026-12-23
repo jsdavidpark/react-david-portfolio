@@ -14,7 +14,7 @@ export const journeys = {
     {
       year: "2025",
       title: "Relectric",
-      text: "Battery Box Lead at Relectric Queen's",
+      text: "Battery Box Lead at Relectric Queen’s.",
     },
   ],
 
@@ -22,7 +22,7 @@ export const journeys = {
     {
       year: "2026",
       title: "Founded MathRank",
-      text: "Built, tested, and marketed a gaming app",
+      text: "Built, tested, and marketed a gaming app.",
     },
     {
       year: "Next",

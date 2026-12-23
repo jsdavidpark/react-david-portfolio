@@ -10,12 +10,11 @@ import Transition from "../components/layout/Transition.jsx";
 import { settlingDots } from "../utils/art.js";
 
 // Write about the person you want to become here
-const whoIWantToBecome = `
-I want to become someone who looks beyond the surface of data, driven by curiosity to understand the patterns, systems, and ideas hidden beneath. My passion lies at the intersection of mathematics, technology, and problem solving, where abstract ideas become something tangible and meaningful.
+const whoIWantToBecome = `I want to become someone who looks beyond the surface of data, driven by curiosity to understand the patterns, systems, and ideas hidden beneath. My passion lies at the intersection of mathematics, technology, and problem solving, where abstract ideas become something tangible and meaningful.
 
-I am naturally curious, persisitent, and drawn to challenges that require deeper thinking. I enjoy breaking complex problems into smaller peices, questioning assumptions, and learning through building. More than simply working with data, I want to understand how information flows, how systems are designed, and how ideas can be transformed into reliable solutions.
+I am naturally curious, persistent, and drawn to challenges that require deeper thinking. I enjoy breaking complex problems into smaller pieces, questioning assumptions, and learning through building. More than simply working with data, I want to understand how information flows, how systems are designed, and how ideas can be transformed into reliable solutions.
 
-Ultimately, I aspire to become an engineer who combines analytical thinking with creatvity, and technical depth with sound judgement, and curiosity with the descpline for continuous learning.`;
+Ultimately, I aspire to become an engineer who combines analytical thinking with creativity, and technical depth with sound judgement, and curiosity with the descpline for continuous learning.`;
 
 const About = ({ isFirstVisit }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -79,7 +78,7 @@ const About = ({ isFirstVisit }) => {
             <h2 className="text-[clamp(28px,3.4vw,52px)]">
               Who I want to become
             </h2>
-            <p className="text-[clamp(24px,2.7vw,42px)] leading-[1.3] font-medium tracking-tight whitespace-pre-line">
+            <p className="text-[clamp(19px,1.8vw,28px)] leading-[1.45] font-medium tracking-tight whitespace-pre-line">
               {whoIWantToBecome}
             </p>
           </div>
