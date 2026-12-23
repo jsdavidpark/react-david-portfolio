@@ -7,7 +7,7 @@ import {
   useScroll,
   useVelocity,
 } from "framer-motion";
-import { tools } from "../journey.js";
+import { tools } from "../../content/journey.js";
 
 const pixelsPerSecond = 90;
 

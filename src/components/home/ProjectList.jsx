@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import MovingPicture from "./MovingPicture.jsx";
-import { projects } from "../projects.js";
+import MovingPicture from "../ui/MovingPicture.jsx";
+import { comingSoon } from "../../content/comingSoon.js";
+import { projects } from "../../content/projects.js";
 
 const previewWidth = 340;
 const previewHeight = 230;
@@ -58,13 +59,14 @@ const ProjectList = () => {
               <span className="shrink-0 text-[clamp(28px,5.6vw,92px)] leading-none font-bold tracking-[-0.035em] whitespace-nowrap transition-all duration-600 ease-smooth [font-stretch:88%] group-hover/list:opacity-55 group-hover:translate-x-4.5 group-hover:font-extrabold group-hover:opacity-100! group-hover:[font-stretch:112%]">
                 {project.name}
               </span>
-
-              <span className="hidden whitespace-nowrap text-ink/75 sm:block">
-                {project.tools}
-              </span>
             </Link>
           </li>
         ))}
+
+        {/* Plain text, because there is nothing to open yet */}
+        <li className="border-t-2 border-ink py-[clamp(18px,2.2vw,32px)] text-[clamp(28px,5.6vw,92px)] leading-none font-bold tracking-[-0.035em] text-ink/75 [font-stretch:88%]">
+          {comingSoon.name}
+        </li>
       </ul>
 
       {activeProject && (

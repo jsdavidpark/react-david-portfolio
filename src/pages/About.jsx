@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import Button from "../components/Button.jsx";
-import Footer from "../components/Footer.jsx";
-import Journey from "../components/Journey.jsx";
-import MovingPicture from "../components/MovingPicture.jsx";
-import StretchText from "../components/StretchText.jsx";
-import ToolBelt from "../components/ToolBelt.jsx";
-import Transition from "../components/Transition.jsx";
-import { settlingDots } from "../art.js";
+import Button from "../components/ui/Button.jsx";
+import Footer from "../components/layout/Footer.jsx";
+import Journey from "../components/about/Journey.jsx";
+import MovingPicture from "../components/ui/MovingPicture.jsx";
+import StretchText from "../components/ui/StretchText.jsx";
+import ToolBelt from "../components/about/ToolBelt.jsx";
+import Transition from "../components/layout/Transition.jsx";
+import { settlingDots } from "../utils/art.js";
 
 // Write about the person you want to become here
-const whoIWantToBecome =
-  "This part is yours. Write about the person you want to become.";
+const whoIWantToBecome = `
+I want to become someone who looks beyond the surface of data, driven by curiosity to understand the patterns, systems, and ideas hidden beneath. My passion lies at the intersection of mathematics, technology, and problem solving, where abstract ideas become something tangible and meaningful.
+
+I am naturally curious, persisitent, and drawn to challenges that require deeper thinking. I enjoy breaking complex problems into smaller peices, questioning assumptions, and learning through building. More than simply working with data, I want to understand how information flows, how systems are designed, and how ideas can be transformed into reliable solutions.
+
+Ultimately, I aspire to become an engineer who combines analytical thinking with creatvity, and technical depth with sound judgement, and curiosity with the descpline for continuous learning.`;
 
 const About = ({ isFirstVisit }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,21 +27,32 @@ const About = ({ isFirstVisit }) => {
     <>
       <main>
         <section className="flex min-h-svh flex-col justify-between gap-12 px-[clamp(20px,4.4vw,72px)] pt-28 pb-[clamp(28px,5vh,56px)]">
-          <StretchText
-            text="I make data make sense"
-            delay={start}
-            className="my-auto text-[clamp(64px,13vw,236px)] leading-[0.96] tracking-[-0.05em]"
-            pictureAfter={2}
-            picture={
-              <span className="mx-[0.06em] inline-block h-[0.7em] w-[1.5em] overflow-hidden rounded-r-[0.35em] align-[-0.02em]">
-                <MovingPicture art={settlingDots} />
+          {/* Two lines that end at the same place. The picture fills the gap. */}
+          <h1 className="my-auto w-fit max-w-full text-[17.4vw] leading-[1.02] tracking-[-0.05em] sm:text-[clamp(50px,10.2vw,200px)]">
+            <StretchText
+              as="span"
+              text="Curious by nature."
+              delay={start}
+              className="block"
+            />
+
+            <span className="flex flex-wrap items-baseline gap-x-[0.2em]">
+              <StretchText as="span" text="Driven by" delay={start + 0.3} />
+
+              {/* These two stay together, also when a phone needs a new line */}
+              <span className="flex flex-1 items-baseline gap-x-[0.2em]">
+                <StretchText as="span" text="data." delay={start + 0.6} />
+
+                <span className="h-[0.7em] min-w-[0.8em] flex-1 overflow-hidden rounded-r-[0.35em]">
+                  <MovingPicture art={settlingDots} />
+                </span>
               </span>
-            }
-          />
+            </span>
+          </h1>
 
           <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
             <p className="text-[clamp(19px,1.6vw,24px)]">
-              Applied math and engineering, Queen’s University.
+              Applied Mathematics and Engineering, Queen’s University.
             </p>
 
             <Button
@@ -80,3 +95,4 @@ const About = ({ isFirstVisit }) => {
 };
 
 export default Transition(About);
+

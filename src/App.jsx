@@ -1,6 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
-import AnimRoutes from "./components/AnimRoutes.jsx";
-import Header from "./components/Header.jsx";
+import AnimRoutes from "./components/layout/AnimRoutes.jsx";
+import Header from "./components/layout/Header.jsx";
 
 const App = () => {
   return (

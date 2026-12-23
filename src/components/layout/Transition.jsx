@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import { isBluePage } from "../bluePages.js";
+import { isBluePage } from "../../utils/bluePages.js";
 
 // The word shown on the curtain for each page
 const pageNames = {

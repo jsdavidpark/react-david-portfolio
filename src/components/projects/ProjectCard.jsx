@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { motion, useTransform } from "framer-motion";
-import Button from "./Button.jsx";
-import MovingPicture from "./MovingPicture.jsx";
-import TextLink from "./TextLink.jsx";
+import Button from "../ui/Button.jsx";
+import MovingPicture from "../ui/MovingPicture.jsx";
+import TextLink from "../ui/TextLink.jsx";
 
 // The cards take turns with these colours
 const cardColors = ["bg-brand", "bg-white", "bg-ink text-white", "bg-brand"];
@@ -34,10 +34,17 @@ const ProjectCard = ({ project, index, stackProgress, shouldOpen }) => {
         <h2 className="text-[clamp(40px,5.7vw,100px)] leading-[0.98] tracking-[-0.04em] text-balance">
           {project.name}
         </h2>
-        <p className="mt-6 mb-4.5 max-w-[27em] text-[clamp(18px,1.5vw,22px)] leading-normal">
-          {project.text}
-        </p>
-        <p className="mb-8.5 text-base font-semibold">{project.tools}</p>
+        {/* The "coming soon" card only has a name, so it skips these */}
+        {project.text && (
+          <p className="mt-6 mb-4.5 max-w-[27em] text-[clamp(18px,1.5vw,22px)] leading-normal">
+            {project.text}
+          </p>
+        )}
+        {project.tools && (
+          <p className="mb-8.5 text-base font-semibold">
+            Stack: {project.tools}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           {project.code && (
@@ -47,13 +54,6 @@ const ProjectCard = ({ project, index, stackProgress, shouldOpen }) => {
           )}
 
           {project.demo && <TextLink href={project.demo}>See it live</TextLink>}
-
-          {/* Shown until the project has a link */}
-          {!project.code && !project.demo && (
-            <span className="inline-flex h-16 items-center rounded-r-[32px] border-2 border-current px-6 text-[19px] font-bold tracking-tight [font-stretch:118%]">
-              Links go here
-            </span>
-          )}
         </div>
       </div>
 

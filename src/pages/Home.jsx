@@ -1,12 +1,12 @@
 import { motion, useReducedMotion } from "framer-motion";
-import Button from "../components/Button.jsx";
-import Footer from "../components/Footer.jsx";
-import InkText from "../components/InkText.jsx";
-import ProjectList from "../components/ProjectList.jsx";
-import RoleSwitcher from "../components/RoleSwitcher.jsx";
-import StretchText from "../components/StretchText.jsx";
-import TextLink from "../components/TextLink.jsx";
-import Transition from "../components/Transition.jsx";
+import Button from "../components/ui/Button.jsx";
+import Footer from "../components/layout/Footer.jsx";
+import InkText from "../components/ui/InkText.jsx";
+import ProjectList from "../components/home/ProjectList.jsx";
+import RoleSwitcher from "../components/home/RoleSwitcher.jsx";
+import StretchText from "../components/ui/StretchText.jsx";
+import TextLink from "../components/ui/TextLink.jsx";
+import Transition from "../components/layout/Transition.jsx";
 
 const roles = ["developer", "data engineer", "student", "problem solver"];
 const smooth = [0.22, 1, 0.36, 1];

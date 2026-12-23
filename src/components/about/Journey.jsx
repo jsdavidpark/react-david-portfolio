@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Road from "./Road.jsx";
-import { journeys } from "../journey.js";
+import { journeys } from "../../content/journey.js";
 
 const names = Object.keys(journeys);
 

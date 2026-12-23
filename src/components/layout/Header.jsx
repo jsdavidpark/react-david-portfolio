@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { isBluePage } from "../bluePages.js";
-import RollingText from "./RollingText.jsx";
-import Logo from "../assets/logo.png";
+import { isBluePage } from "../../utils/bluePages.js";
+import RollingText from "../ui/RollingText.jsx";
+import Logo from "../../assets/logo.png";
 
 // To add a page to the menu, add one line here
 const pages = [

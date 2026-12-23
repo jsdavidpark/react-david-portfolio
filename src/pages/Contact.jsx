@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import Button from "../components/Button.jsx";
-import Footer from "../components/Footer.jsx";
-import StretchText from "../components/StretchText.jsx";
-import Transition from "../components/Transition.jsx";
+import Button from "../components/ui/Button.jsx";
+import Footer from "../components/layout/Footer.jsx";
+import StretchText from "../components/ui/StretchText.jsx";
+import Transition from "../components/layout/Transition.jsx";
 
 // Your EmailJS account. These three are meant to be public.
 const emailService = "service_ioajmro";

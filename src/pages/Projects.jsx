@@ -1,11 +1,15 @@
 import { useRef } from "react";
 import { useScroll, useTransform } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import Footer from "../components/Footer.jsx";
-import ProjectCard from "../components/ProjectCard.jsx";
-import StretchText from "../components/StretchText.jsx";
-import Transition from "../components/Transition.jsx";
-import { projects } from "../projects.js";
+import Footer from "../components/layout/Footer.jsx";
+import ProjectCard from "../components/projects/ProjectCard.jsx";
+import StretchText from "../components/ui/StretchText.jsx";
+import Transition from "../components/layout/Transition.jsx";
+import { comingSoon } from "../content/comingSoon.js";
+import { projects } from "../content/projects.js";
+
+// Your projects, then one last card that says more are on the way
+const cards = [...projects, comingSoon];
 
 const Projects = ({ isFirstVisit }) => {
   const stack = useRef(null);
@@ -24,7 +28,7 @@ const Projects = ({ isFirstVisit }) => {
   const stackProgress = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, projects.length - 1],
+    [0, cards.length - 1],
   );
 
   return (
@@ -40,7 +44,7 @@ const Projects = ({ isFirstVisit }) => {
         </section>
 
         <div ref={stack} className="relative">
-          {projects.map((project, index) => (
+          {cards.map((project, index) => (
             <ProjectCard
               key={project.name}
               project={project}

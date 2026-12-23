@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import StretchText from "./StretchText.jsx";
-import TextLink from "./TextLink.jsx";
+import StretchText from "../ui/StretchText.jsx";
+import TextLink from "../ui/TextLink.jsx";
 
 const socialLinks = [
   { name: "GitHub", url: "https://github.com/jsdavidpark" },

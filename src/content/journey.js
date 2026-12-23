@@ -4,25 +4,25 @@ export const journeys = {
     {
       year: "2022",
       title: "Queen’s University",
-      text: "General engineering.",
+      text: "General Engineering.",
     },
     {
       year: "2023",
-      title: "Applied mathematics",
-      text: "Computing and communications.",
+      title: "Applied Mathematics",
+      text: "Computing and Communications.",
     },
     {
       year: "2025",
       title: "Relectric",
-      text: "Battery box for an electric Jeep.",
+      text: "Battery Box Lead at Relectric Queen's",
     },
   ],
+
   Professional: [
-    { year: "2025", title: "First portfolio", text: "Built in React." },
     {
       year: "2026",
-      title: "Bike Share Toronto",
-      text: "My first live data project.",
+      title: "Founded MathRank",
+      text: "Built, tested, and marketed a gaming app",
     },
     {
       year: "Next",
@@ -36,11 +36,12 @@ export const journeys = {
 export const tools = [
   "Python",
   "SQL",
-  "React",
-  "JavaScript",
-  "Java",
-  "PHP",
-  "Tailwind",
-  "DuckDB",
-  "Streamlit",
+  "PostgreSQL",
+  "Apache Airflow",
+  "Apache Spark",
+  "Docker",
+  "Git & GitHub",
+  "REST APIs",
+  "AWS",
+  "Linux",
 ];

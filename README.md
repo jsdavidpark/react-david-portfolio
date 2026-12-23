@@ -37,11 +37,11 @@ Then open the address it prints, usually http://localhost:5173.
 
 | To change                      | Edit                  |
 | ------------------------------ | --------------------- |
-| Projects                       | `src/projects.js`     |
-| The road and the list of tools | `src/journey.js`      |
+| Projects                       | `src/content/projects.js`     |
+| The road and the list of tools | `src/content/journey.js`      |
 | The Read more text             | `src/pages/About.jsx` |
 | Colours and font               | `src/index.css`       |
-| The moving pictures            | `src/art.js`          |
+| The moving pictures            | `src/utils/art.js`          |
 
 Pages are in `src/pages`. The parts they share are in `src/components`.
 
