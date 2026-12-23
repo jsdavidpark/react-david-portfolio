@@ -116,7 +116,15 @@ const chooseWidths = (word, pointer) => {
 
 // Big text. Its letters rise in, then stretch near the pointer.
 // It is an h1 unless you choose another tag with "as".
-const StretchText = ({ as: Tag = "h1", text, delay = 0, className = "" }) => {
+// To place a picture between two words, pass "picture" and "pictureAfter".
+const StretchText = ({
+  as: Tag = "h1",
+  text,
+  delay = 0,
+  className = "",
+  picture,
+  pictureAfter,
+}) => {
   const heading = useRef(null);
   const prefersLessMotion = useReducedMotion();
   const words = text.split(" ");
@@ -234,6 +242,7 @@ const StretchText = ({ as: Tag = "h1", text, delay = 0, className = "" }) => {
               );
             })}
           </span>{" "}
+          {wordIndex + 1 === pictureAfter && <>{picture} </>}
         </span>
       ))}
     </Tag>

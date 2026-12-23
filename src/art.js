@@ -139,3 +139,37 @@ export const turningShapes = (pen, width, height, time, pointer) => {
     }
   }
 };
+
+// Dots that drift around in a mess, then settle into a neat grid
+export const settlingDots = (pen, width, height, time, pointer) => {
+  const rows = 7;
+  const spacing = height / rows;
+  const columns = Math.floor(width / spacing);
+  const dotCount = rows * columns;
+
+  // Goes back and forth between 0 (messy) and 1 (neat), resting at each end
+  const swing = 0.5 - 1.5 * Math.cos(time * 0.85);
+  const limited = Math.min(1, Math.max(0, swing));
+  const neatness = limited * limited * (3 - 2 * limited);
+
+  fillBackground(pen, width, height, ink);
+
+  for (let dot = 0; dot < dotCount; dot += 1) {
+    const column = dot % columns;
+    const row = Math.floor(dot / columns);
+
+    const neatX = ((column + 0.5) * width) / columns;
+    const neatY = (row + 0.5) * spacing;
+
+    const drift = spacing * 0.5;
+    const messyX = scramble(dot) * width + Math.sin(time + dot) * drift;
+    const messyY = scramble(dot + 0.5) * height + Math.cos(time + dot) * drift;
+
+    const x = messyX + (neatX - messyX) * neatness;
+    const y = messyY + (neatY - messyY) * neatness;
+    const isNear = Math.hypot(x - pointer.x, y - pointer.y) < spacing * 1.6;
+
+    pen.fillStyle = dot % 6 === 1 ? white : brand;
+    drawDot(pen, x, y, spacing * (isNear ? 0.42 : 0.25));
+  }
+};
