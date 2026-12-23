@@ -1,14 +1,34 @@
 @import "tailwindcss";
 
-body {
-  overflow-x: hidden;
-  font-family: "Russo One", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  position: relative;
-  background-color: white;
-  color: black;
+/* The design choices every page shares */
+@theme {  
+  /* Colours */  
+  --color-ink: #1f2a30;  
+  --color-brand: #98c1d9;  
+  /* Font */  
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* Movement: starts fast, then settles gently */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  /* The whole page */
+  body { 
+    margin: 0; 
+    overflow-x: hidden;
+    background-color: white;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.55; 
+  }
+
+  h1,  
+  h2,  
+  h3 {    
+    font-stretch: 118%;    
+    font-weight: 760; 
+    letter-spacing: -0.025em;   
+    line-height: 1.02; 
+  }
 }
