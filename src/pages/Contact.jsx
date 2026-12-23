@@ -1,247 +1,177 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import Button from "../components/Button.jsx";
+import Footer from "../components/Footer.jsx";
+import StretchText from "../components/StretchText.jsx";
 import Transition from "../components/Transition.jsx";
 
-const Contact = () => {
-  const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState("");
+// Your EmailJS account. These three are meant to be public.
+const emailService = "service_ioajmro";
+const emailTemplate = "template_p6xp81a";
+const emailPublicKey = "7TIiBYI_wcmDsrFs9";
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+const emptyAnswers = { name: "", topic: "", email: "" };
+
+// Returns the names of the blanks that still need an answer
+const findMissing = (answers) => {
+  const missing = [];
+
+  if (answers.name.trim() === "") {
+    missing.push("name");
+  }
+
+  if (answers.topic.trim() === "") {
+    missing.push("topic");
+  }
+
+  // Something, then @, then something with a dot in it
+  if (!/^\S+@\S+\.\S+$/.test(answers.email.trim())) {
+    missing.push("email");
+  }
+
+  return missing;
+};
+
+// A blank inside the sentence
+const Blank = ({ className, ...otherProps }) => {
+  return (
+    <input
+      className={`w-full max-w-full border-b-3 border-ink px-[0.1em] pb-[0.04em] leading-[1.2] transition-colors duration-300 placeholder:font-normal placeholder:text-[#3d5866] focus:bg-white focus:outline-none aria-invalid:border-dashed aria-invalid:bg-white/50 aria-invalid:focus:bg-white ${className}`}
+      {...otherProps}
+    />
+  );
+};
+
+const Contact = ({ isFirstVisit }) => {
+  const form = useRef(null);
+  const [answers, setAnswers] = useState(emptyAnswers);
+  const [missing, setMissing] = useState([]);
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
+
+  // Wait for the curtain to lift, unless this is the first page
+  const start = isFirstVisit ? 0.2 : 1.1;
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setAnswers({ ...answers, [name]: value });
+
+    // Stop marking this blank as soon as someone types in it
+    setMissing(missing.filter((blank) => blank !== name));
+    setStatus("");
   };
 
-  const handleSubmit = () => {
-    if (!formData.name || !formData.email || !formData.message) {
-      setSubmitStatus("PLEASE FILL IN ALL FIELDS");
-      setTimeout(() => setSubmitStatus(""), 3000);
+  const handleSubmit = async (event) => {
+    // Without this, the browser would reload the page
+    event.preventDefault();
+
+    if (isSending) {
       return;
     }
 
-    setIsSubmitting(true);
+    const stillMissing = findMissing(answers);
+    setMissing(stillMissing);
 
-    const templateParams = {
-      form_name: formData.name,
-      form_email: formData.email,
-      form_message: formData.message,
+    // Point to the first blank that needs an answer
+    if (stillMissing.length > 0) {
+      const firstMissing = stillMissing[0];
+      const onlyEmailIsWrong =
+        firstMissing === "email" && answers.email.trim() !== "";
+
+      form.current.elements[firstMissing].focus();
+      setStatus(
+        onlyEmailIsWrong
+          ? "That email doesn’t look right."
+          : "Fill in the blanks first.",
+      );
+      return;
+    }
+
+    setIsSending(true);
+    setStatus("");
+
+    // These names match the blanks in your EmailJS template
+    const message = {
+      form_name: answers.name.trim(),
+      form_email: answers.email.trim(),
+      form_message: answers.topic.trim(),
     };
 
-    emailjs
-      .send(
-        "service_t37hfxl",
-        "template_p6xp81a",
-        templateParams,
-        "7TIiBYI_wcmDsrFs9"
-      )
-      .then(
-        () => {
-          setSubmitStatus("MESSAGE SENT!");
-          setFormData({ name: "", email: "", message: "" });
-          setIsSubmitting(false);
-          setTimeout(() => setSubmitStatus(""), 3000);
-        },
-        (error) => {
-          console.error("FAILED...", error);
-          setSubmitStatus("FAILED TO SEND. TRY AGAIN.");
-          setIsSubmitting(false);
-          setTimeout(() => setSubmitStatus(""), 3000);
-        }
-      );
+    try {
+      await emailjs.send(emailService, emailTemplate, message, emailPublicKey);
+      setAnswers(emptyAnswers);
+      setStatus("Sent. Thank you! I’ll write back soon.");
+    } catch (error) {
+      // Keep the answers, so nobody has to type them again
+      console.error("The message was not sent:", error);
+      setStatus("That didn’t send. Try again, or find me on LinkedIn below.");
+    }
+
+    setIsSending(false);
+  };
+
+  // The parts every blank shares
+  const connect = (name) => {
+    return {
+      name,
+      value: answers[name],
+      onChange: handleChange,
+      "aria-invalid": missing.includes(name),
+    };
   };
 
   return (
-    <div className="min-h-screen bg-white relative overflow-hidden">
-      <AnimatePresence mode="wait">
-        {!showForm ? (
-          // Landing Section
-          <motion.section
-            key="landing"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -50 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col items-start justify-center min-h-screen px-8"
-          >
-            <motion.h1
-              initial={{ x: -300 }}
-              animate={{ x: 0 }}
-              transition={{ duration: 0.8, type: "spring", stiffness: 120 }}
-              className="text-[8vw] md:text-[6vw] font-black text-gray-800 leading-none"
-            >
-              I'M OPEN TO NEW IDEAS!
-            </motion.h1>
+    <>
+      <main className="min-h-svh bg-brand px-[clamp(20px,4.4vw,72px)] pt-[clamp(110px,13vw,180px)] pb-17.5">
+        <StretchText
+          text="Let’s talk"
+          delay={start}
+          className="-ml-[0.04em] text-[clamp(76px,14.6vw,270px)] leading-[0.88] tracking-[-0.05em]"
+        />
 
-            <motion.h2
-              initial={{ x: -300 }}
-              animate={{ x: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.2,
-                type: "spring",
-                stiffness: 120,
-              }}
-              className="text-[8vw] md:text-[6vw] font-black text-gray-800 leading-none mt-4"
-            >
-              HAVE A PROJECT IN MIND? I'D LOVE TO{" "}
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "#98c1d9",
-                  color: "#ffffff",
-                }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setShowForm(true)}
-                className="inline-block px-6 py-2 border-2 border-gray-800 text-gray-800 font-black transition-all duration-300"
-              >
-                TALK
-              </motion.button>{" "}
-              ABOUT IT.
-            </motion.h2>
-          </motion.section>
-        ) : (
-          // Form Section
-          <motion.section
-            key="form"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col justify-center min-h-screen px-8 max-w-4xl mx-auto "
-          >
-            <div className="flex flex-col gap-4 relative">
-              {/* Back Button */}
-              <motion.button
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                whileHover={{ x: -5 }}
-                onClick={() => setShowForm(false)}
-                className="text-gray-600 bg-trasparent hover:text-gray-800 text-sm font-medium flex items-center gap-2"
-              >
-                <span>←</span> BACK
-              </motion.button>
+        <form ref={form} onSubmit={handleSubmit} noValidate>
+          <p className="mt-[clamp(36px,5vw,72px)] mb-10 max-w-[25em] text-[clamp(24px,3.1vw,50px)] leading-[1.65] font-semibold tracking-[-0.02em]">
+            Hi David, I’m{" "}
+            <Blank
+              {...connect("name")}
+              aria-label="Your name"
+              placeholder="your name"
+              autoComplete="name"
+              className="sm:w-[7em]"
+            />{" "}
+            and I’d like to talk about{" "}
+            <Blank
+              {...connect("topic")}
+              aria-label="What you want to talk about"
+              placeholder="a role, a project, anything"
+              className="sm:w-[11.5em]"
+            />
+            <span className="hidden sm:inline">.</span> You can reach me at{" "}
+            <Blank
+              {...connect("email")}
+              type="email"
+              aria-label="Your email"
+              placeholder="your email"
+              autoComplete="email"
+              className="sm:w-[11.5em]"
+            />
+            <span className="hidden sm:inline">.</span>
+          </p>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-4xl md:text-6xl font-black text-gray-800 mb-8"
-              >
-                LET'S CONNECT
-              </motion.h1>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Button type="submit" aria-disabled={isSending}>
+              {isSending ? "Sending" : "Send it"}
+            </Button>
+            <p role="status" className="font-semibold">
+              {status}
+            </p>
+          </div>
+        </form>
+      </main>
 
-            <div className="space-y-4">
-              {/* Name Field */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <label className="block text-sm font-medium text-gray-600 tracking-wide mb-2">
-                  YOUR NAME
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder="BEN DOVER"
-                  className="w-full px-0 py-4 text-xl bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-800 focus:outline-none transition-colors duration-200 placeholder-gray-400"
-                />
-              </motion.div>
-
-              {/* Email Field */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                <label className="block text-sm font-medium text-gray-600 tracking-wide mb-2">
-                  YOUR EMAIL
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="BEN@EXAMPLE.COM"
-                  className="w-full px-0 py-4 text-xl bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-800 focus:outline-none transition-colors duration-200 placeholder-gray-400"
-                />
-              </motion.div>
-
-              {/* Message Field */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-              >
-                <label className="block text-sm font-medium text-gray-600 tracking-wide mb-2">
-                  YOUR MESSAGE
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder="TELL ME ABOUT YOUR PROJECT..."
-                  className="w-full px-0 py-4 text-xl bg-transparent border-0 border-b-2 border-gray-300 focus:border-gray-800 focus:outline-none transition-colors duration-200 placeholder-gray-400 resize-none"
-                />
-              </motion.div>
-
-              {/* Submit Button */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="pt-8"
-              >
-                <motion.button
-                  onClick={handleSubmit}
-                  disabled={isSubmitting}
-                  whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                  whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                  className="px-12 py-4 text-lg font-black text-white bg-gray-800 hover:bg-[#98c1d9] disabled:opacity-50 transition-all duration-300"
-                >
-                  {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
-                </motion.button>
-              </motion.div>
-
-              {/* Status Message */}
-              <AnimatePresence>
-                {submitStatus && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="text-center pt-4"
-                  >
-                    <p
-                      className={`font-medium ${
-                        submitStatus === "MESSAGE SENT!"
-                          ? "text-[#98c1d9]"
-                          : "text-[#f77979]"
-                      }`}
-                    >
-                      {submitStatus}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.section>
-        )}
-      </AnimatePresence>
-    </div>
+      <Footer showTalkLink={false} />
+    </>
   );
 };
 
