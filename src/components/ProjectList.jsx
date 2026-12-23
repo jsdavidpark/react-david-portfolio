@@ -51,6 +51,7 @@ const ProjectList = () => {
           <li key={project.name} className="border-t-2 border-ink">
             <Link
               to="/projects"
+              state={{ project: project.name }}
               onPointerMove={(event) => handlePointerMove(event, project)}
               className="group flex items-center justify-between gap-6 py-[clamp(18px,2.2vw,32px)]"
             >
