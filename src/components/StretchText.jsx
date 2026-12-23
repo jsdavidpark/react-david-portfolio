@@ -114,8 +114,9 @@ const chooseWidths = (word, pointer) => {
   return widths.map((width) => normalWidth + (width - normalWidth) * strength);
 };
 
-// A big heading. Its letters rise in, then stretch near the pointer.
-const StretchText = ({ text, delay = 0, className = "" }) => {
+// Big text. Its letters rise in, then stretch near the pointer.
+// It is an h1 unless you choose another tag with "as".
+const StretchText = ({ as: Tag = "h1", text, delay = 0, className = "" }) => {
   const heading = useRef(null);
   const prefersLessMotion = useReducedMotion();
   const words = text.split(" ");
@@ -197,7 +198,10 @@ const StretchText = ({ text, delay = 0, className = "" }) => {
   let letterNumber = 0;
 
   return (
-    <h1 ref={heading} aria-label={text} className={className}>
+    <Tag ref={heading} className={className}>
+      {/* Screen readers get the whole text instead of single letters */}
+      <span className="sr-only">{text}</span>
+
       {words.map((word, wordIndex) => (
         <span key={wordIndex} aria-hidden="true">
           <span
@@ -232,7 +236,7 @@ const StretchText = ({ text, delay = 0, className = "" }) => {
           </span>{" "}
         </span>
       ))}
-    </h1>
+    </Tag>
   );
 };
 

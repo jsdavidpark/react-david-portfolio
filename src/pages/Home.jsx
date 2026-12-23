@@ -1,5 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Button from "../components/Button.jsx";
+import Footer from "../components/Footer.jsx";
+import InkText from "../components/InkText.jsx";
+import ProjectList from "../components/ProjectList.jsx";
 import RoleSwitcher from "../components/RoleSwitcher.jsx";
 import StretchText from "../components/StretchText.jsx";
 import TextLink from "../components/TextLink.jsx";
@@ -69,39 +72,52 @@ const Home = ({ isFirstVisit }) => {
   const start = saysHello ? 1.5 : 1.1;
 
   return (
-    <main className="bg-brand">
-      <section className="relative flex min-h-svh flex-col justify-between gap-8 overflow-hidden px-[clamp(20px,4.4vw,72px)] pt-24 pb-[clamp(28px,5vh,56px)]">
-        {saysHello && <Hello />}
+    <>
+      <main>
+        <section className="relative flex min-h-svh flex-col justify-between gap-8 overflow-hidden bg-brand px-[clamp(20px,4.4vw,72px)] pt-24 pb-[clamp(28px,5vh,56px)]">
+          {saysHello && <Hello />}
 
-        <div className="my-auto font-bold tracking-tight [font-stretch:118%]">
-          <RiseIn delay={start}>
-            <p className="text-[clamp(22px,2.7vw,42px)] leading-tight">
-              Hello there, my name is
-            </p>
+          <div className="my-auto font-bold tracking-tight [font-stretch:118%]">
+            <RiseIn delay={start}>
+              <p className="text-[clamp(22px,2.7vw,42px)] leading-tight">
+                Hello there, my name is
+              </p>
+            </RiseIn>
+
+            <StretchText
+              text="David Park"
+              delay={start + 0.1}
+              className="mt-[0.1em] mb-[0.16em] -ml-[0.04em] text-[27vw] leading-[0.92] tracking-[-0.045em] sm:text-[clamp(84px,13.4vw,250px)]"
+            />
+
+            <RiseIn delay={start + 0.5}>
+              <p className="flex items-center gap-[0.45em] text-[clamp(24px,4.3vw,72px)] leading-none whitespace-nowrap">
+                I’m a <RoleSwitcher roles={roles} />
+              </p>
+            </RiseIn>
+          </div>
+
+          <RiseIn
+            delay={start + 0.7}
+            className="flex flex-wrap items-center gap-x-8 gap-y-4"
+          >
+            <Button to="/projects">See projects</Button>
+            <TextLink to="/about">More about me</TextLink>
           </RiseIn>
+        </section>
 
-          <StretchText
-            text="David Park"
-            delay={start + 0.1}
-            className="mt-[0.1em] mb-[0.16em] -ml-[0.04em] text-[27vw] leading-[0.92] tracking-[-0.045em] sm:text-[clamp(84px,13.4vw,250px)]"
-          />
+        <section className="px-[clamp(20px,4.4vw,72px)] py-[clamp(90px,15vw,220px)]">
+          <InkText text="I build software and data projects that people can actually use." />
+        </section>
 
-          <RiseIn delay={start + 0.5}>
-            <p className="flex items-center gap-[0.45em] text-[clamp(24px,4.3vw,72px)] leading-none whitespace-nowrap">
-              I’m a <RoleSwitcher roles={roles} />
-            </p>
-          </RiseIn>
-        </div>
+        <section className="px-[clamp(20px,4.4vw,72px)] pb-[clamp(80px,10vw,150px)]">
+          <h2 className="text-[clamp(28px,3.4vw,52px)]">Selected projects</h2>
+          <ProjectList />
+        </section>
+      </main>
 
-        <RiseIn
-          delay={start + 0.7}
-          className="flex flex-wrap items-center gap-x-8 gap-y-4"
-        >
-          <Button to="/projects">See projects</Button>
-          <TextLink to="/about">More about me</TextLink>
-        </RiseIn>
-      </section>
-    </main>
+      <Footer />
+    </>
   );
 };
 
